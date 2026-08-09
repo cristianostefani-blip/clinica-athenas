@@ -54,8 +54,8 @@ export function Infrastructure() {
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
       `}} />
 
-      {/* Luz de Fundo Cobre */}
-      <div className="absolute top-1/2 right-0 -translate-y-1/2 w-[500px] h-[500px] bg-orange-900/10 blur-[150px] rounded-full pointer-events-none" />
+      {/* Luz de Fundo Cobre (Sanitizada para a Paleta Athenas) */}
+      <div className="absolute top-1/2 right-0 -translate-y-1/2 w-[500px] h-[500px] bg-athenas-accent/10 blur-[150px] rounded-full pointer-events-none" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
         
@@ -77,7 +77,8 @@ export function Infrastructure() {
                 <span className="italic font-semibold text-transparent bg-clip-text bg-gradient-to-r from-athenas-accent to-athenas-base">cada detalhe.</span>
               </h3>
               
-              <p className="text-orange-100/70 text-base md:text-lg font-light leading-relaxed mb-10">
+              {/* Tipografia sanitizada */}
+              <p className="text-athenas-light/70 text-base md:text-lg font-light leading-relaxed mb-10">
                 Desenhado para ser o seu Spa urbano. Nossa infraestrutura combina design sensorial e iluminação intimista para garantir que sua única preocupação seja relaxar e se desconectar do mundo exterior.
               </p>
 
@@ -106,13 +107,15 @@ export function Infrastructure() {
 
           {/* COLUNA DIREITA (Slider) */}
           <div className="relative w-full mt-8 lg:mt-0 flex justify-center lg:justify-end">
-            <div className="relative w-full max-w-[400px] lg:max-w-[480px] group rounded-[2rem] shadow-[0_0_40px_rgba(0,0,0,0.5)] border border-athenas-dark/40-900/30 overflow-hidden bg-[#1A0D0A]">
+            {/* Classe corrompida corrigida: border-athenas-dark/40 */}
+            <div className="relative w-full max-w-[400px] lg:max-w-[480px] group rounded-[2rem] shadow-[0_0_40px_rgba(0,0,0,0.5)] border border-athenas-dark/40 overflow-hidden bg-[#1A0D0A]">
               
               {canScrollLeft && (
                 <button
                   onClick={() => scroll("left")}
-                  aria-label="Ver foto anterior do ambiente" // 2. CORREÇÃO DE ACESSIBILIDADE 
-                  className="absolute left-3 top-1/2 -translate-y-1/2 z-20 text-athenas-accent hover:text-orange-300 hover:scale-110 transition-all duration-300 drop-shadow-md outline-none"
+                  aria-label="Ver foto anterior do ambiente"
+                  // Hover sanitizado
+                  className="absolute left-3 top-1/2 -translate-y-1/2 z-20 text-athenas-accent hover:text-athenas-light hover:scale-110 transition-all duration-300 drop-shadow-md outline-none"
                 >
                   <ChevronLeft className="w-10 h-10 stroke-[1.5]" />
                 </button>
@@ -121,8 +124,9 @@ export function Infrastructure() {
               {canScrollRight && (
                 <button
                   onClick={() => scroll("right")}
-                  aria-label="Ver próxima foto do ambiente" // 2. CORREÇÃO DE ACESSIBILIDADE
-                  className="absolute right-3 top-1/2 -translate-y-1/2 z-20 text-athenas-accent hover:text-orange-300 hover:scale-110 transition-all duration-300 drop-shadow-md outline-none"
+                  aria-label="Ver próxima foto do ambiente"
+                  // Hover sanitizado
+                  className="absolute right-3 top-1/2 -translate-y-1/2 z-20 text-athenas-accent hover:text-athenas-light hover:scale-110 transition-all duration-300 drop-shadow-md outline-none"
                 >
                   <ChevronRight className="w-10 h-10 stroke-[1.5]" />
                 </button>
@@ -136,10 +140,8 @@ export function Infrastructure() {
                 {galleryImages.map((src, index) => (
                   <div
                     key={index}
-                    // A div pai tem a classe "relative", o que permite o "fill" funcionar perfeitamente
                     className="relative w-full aspect-[4/5] shrink-0 snap-center"
                   >
-                    {/* 3. NEXT/IMAGE COM FILL E SIZES CIRÚRGICO */}
                     <Image
                       src={src}
                       alt={`Ambiente Athenas ${index + 1}`}

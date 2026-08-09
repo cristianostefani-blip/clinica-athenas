@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Image from "next/image"; // 1. IMPORTAÇÃO DO MOTOR DE IMAGEM
+import Image from "next/image"; 
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
@@ -30,31 +30,31 @@ export function Navbar() {
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
-        className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-500 border-b font-sans ${
+        // 1. LIMPEZA DA UI: Remoção total do border-b
+        className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-500 font-sans ${
           isScrolled 
-            ? "bg-[#160B08]/90 backdrop-blur-xl border-athenas-dark/40-900/20 py-4 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.8)]" 
-            : "bg-transparent border-transparent py-6"
+            ? "bg-[#160B08]/90 backdrop-blur-xl py-4 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.8)]" 
+            : "bg-transparent py-6"
         }`}
       >
         <div className="max-w-7xl mx-auto px-6 lg:px-8 flex items-center justify-between">
           
           <div className="flex items-center z-50">
-            {/* 2. APLICAÇÃO COM DIMENSÕES EXPLÍCITAS E ARIA-LABEL ADICIONADO */}
             <Image 
               src="/logo-athenas.png" 
               alt="Clínica Athenas" 
               width={240}
               height={64}
-              className="h-14 md:h-[4.5rem] w-auto object-contain drop-shadow-[0_0_15px_rgba(194,65,12,0.5)] transition-all duration-300"
+              className="h-14 md:h-[4.5rem] w-auto object-contain drop-shadow-[0_0_15px_rgba(185,74,48,0.5)] transition-all duration-300"
             />
           </div>
 
           <div className="flex md:hidden items-center z-50">
-            {/* ARIA-LABEL ADICIONADO PARA ACESSIBILIDADE DE LEITORES DE TELA */}
             <button 
               onClick={() => setIsMobileMenuOpen(true)}
               aria-label="Abrir menu de navegação"
-              className="p-2 text-orange-100 hover:text-athenas-accent transition-colors focus:outline-none"
+              // Atualizado para a paleta Athenas
+              className="p-2 text-athenas-light hover:text-athenas-accent transition-colors focus:outline-none"
             >
               <Menu className="w-8 h-8" />
             </button>
@@ -64,7 +64,8 @@ export function Navbar() {
             <WhatsAppButton
               buttonLocation="navbar_btn_agendar"
               label="Agendar Sessão"
-              className="py-2.5 px-6 text-sm !bg-athenas-base hover:!bg-orange-600 !text-[#FFF3EE]"
+              // Cores consolidadas (Base para Dark no Hover)
+              className="py-2.5 px-6 text-sm !bg-athenas-base hover:!bg-athenas-dark !text-[#FFF3EE] transition-colors"
             />
           </div>
           
@@ -94,10 +95,11 @@ export function Navbar() {
                 alt="Clínica Athenas" 
                 width={240}
                 height={64}
-                className="h-20 w-auto drop-shadow-[0_0_20px_rgba(194,65,12,0.6)]" 
+                className="h-20 w-auto drop-shadow-[0_0_20px_rgba(185,74,48,0.6)]" 
               />
               
-              <div className="flex flex-col items-center gap-6 text-xl font-light text-orange-100/80">
+              {/* Links atualizados para athenas-light */}
+              <div className="flex flex-col items-center gap-6 text-xl font-light text-athenas-light/80">
                 <a href="#sobre" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-athenas-accent transition-colors">A Clínica</a>
                 <a href="#experiencias" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-athenas-accent transition-colors">Experiências</a>
                 <a href="#especialistas" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-athenas-accent transition-colors">Especialistas</a>
@@ -106,7 +108,7 @@ export function Navbar() {
               <WhatsAppButton
                 buttonLocation="mobile_menu_agendar"
                 label="Agendar Agora"
-                className="mt-8 px-10 py-4 !bg-athenas-base !text-[#FFF3EE] text-lg hover:!bg-orange-600 transition-all"
+                className="mt-8 px-10 py-4 !bg-athenas-base !text-[#FFF3EE] text-lg hover:!bg-athenas-dark transition-all"
               />
             </div>
           </motion.div>

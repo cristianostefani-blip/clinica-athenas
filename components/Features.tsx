@@ -28,8 +28,8 @@ export function Features() {
   return (
     <section className="relative w-full py-24 bg-[#160B08] overflow-hidden font-sans">
       
-      {/* Luzes de Fundo para Continuidade do Layout Quente */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-lg h-64 bg-orange-900/10 blur-[120px] rounded-full pointer-events-none" />
+      {/* Luzes de Fundo para Continuidade do Layout Quente (Sanitizado) */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-lg h-64 bg-athenas-accent/10 blur-[120px] rounded-full pointer-events-none" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
         
@@ -66,17 +66,19 @@ export function Features() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.5, delay: index * 0.15 }}
-                className="group relative p-8 rounded-[2rem] bg-[#1A0D0A]/60 backdrop-blur-sm border border-athenas-dark/40-900/30 hover:border-athenas-base/50 transition-all duration-500 hover:shadow-[0_10px_40px_-15px_rgba(194,65,12,0.3)]"
+                // Bordas corrigidas e sombra RGB recalibrada para Terracota
+                className="group relative p-8 rounded-[2rem] bg-[#1A0D0A]/60 backdrop-blur-sm border border-athenas-dark/40 hover:border-athenas-base/50 transition-all duration-500 hover:shadow-[0_10px_40px_-15px_rgba(185,74,48,0.3)]"
               >
-                {/* Ícone com Glow Interno adaptado para Terracota */}
-                <div className="relative w-14 h-14 rounded-2xl bg-[#160B08] border border-athenas-dark/40-900/40 flex items-center justify-center mb-6 shadow-inner group-hover:border-athenas-dark/40-600/50 transition-colors duration-300">
+                {/* Ícone com Glow Interno adaptado */}
+                <div className="relative w-14 h-14 rounded-2xl bg-[#160B08] border border-athenas-dark/40 flex items-center justify-center mb-6 shadow-inner group-hover:border-athenas-accent/50 transition-colors duration-300">
                   <Icon className="w-6 h-6 text-athenas-accent" />
                 </div>
 
                 <h3 className="text-xl font-serif text-[#FFF3EE] mb-3">
                   {feature.title}
                 </h3>
-                <p className="text-orange-100/70 font-light leading-relaxed">
+                {/* Tipografia sanitizada */}
+                <p className="text-athenas-light/70 font-light leading-relaxed">
                   {feature.description}
                 </p>
               </motion.div>
