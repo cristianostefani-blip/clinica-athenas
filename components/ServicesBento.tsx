@@ -71,7 +71,7 @@ export function ServicesBento() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
-            className="text-3xl md:text-4xl font-serif text-orange-50 tracking-wide mb-4"
+            className="text-3xl md:text-4xl font-serif text-[#FFF3EE] tracking-wide mb-4"
           >
             Menu de <span className="italic text-orange-600">Experiências</span>
           </motion.h2>
@@ -80,7 +80,7 @@ export function ServicesBento() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ delay: 0.1 }}
-            className="text-orange-200/60 text-lg font-light"
+            className="text-athenas-light/60 text-lg font-light"
           >
             Escolha o seu nível de imersão.
           </motion.p>
@@ -122,9 +122,9 @@ export function ServicesBento() {
                 <div className="relative z-20 p-8 flex flex-col h-full justify-end">
                   
                   <div className="flex justify-between items-start mb-4">
-                    <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-orange-950/50 border border-orange-700/30 backdrop-blur-md">
+                    <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-athenas-dark/50 border border-athenas-base/30 backdrop-blur-md">
                       <Icon className="w-4 h-4 text-orange-500" />
-                      <span className="text-xs font-medium text-orange-200 tracking-wider uppercase">
+                      <span className="text-xs font-medium text-athenas-light tracking-wider uppercase">
                         {item.duration}
                       </span>
                     </div>
@@ -133,7 +133,7 @@ export function ServicesBento() {
                     </span>
                   </div>
 
-                  <h3 className={`font-serif text-orange-50 mb-3 drop-shadow-md ${isFeatured ? 'text-4xl md:text-5xl' : 'text-3xl'}`}>
+                  <h3 className={`font-serif text-[#FFF3EE] mb-3 drop-shadow-md ${isFeatured ? 'text-4xl md:text-5xl' : 'text-3xl'}`}>
                     {item.title}
                   </h3>
                   
@@ -144,7 +144,7 @@ export function ServicesBento() {
                   <WhatsAppButton 
                     buttonLocation={`servico_${item.id}`} 
                     label="Reservar Experiência"
-                    className="w-full sm:w-auto py-3.5 text-sm !bg-orange-700 hover:!bg-orange-600 !text-orange-50 !shadow-[0_0_20px_-5px_rgba(194,65,12,0.5)] transition-all"
+                    className="w-full sm:w-auto py-3.5 text-sm !bg-athenas-base hover:!bg-orange-600 !text-[#FFF3EE] !shadow-[0_0_20px_-5px_rgba(194,65,12,0.5)] transition-all"
                   />
                 </div>
               </motion.div>

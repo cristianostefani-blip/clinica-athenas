@@ -49,12 +49,12 @@ export function TeamCTA() {
           <div className="absolute inset-0 bg-gradient-to-r from-transparent via-orange-500/5 to-transparent -translate-x-full animate-[shimmer_3s_infinite] pointer-events-none" />
 
           <div className="flex-1 text-center md:text-left relative z-10">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-orange-950/50 border border-orange-800/50 text-orange-200 text-xs font-medium uppercase tracking-wider mb-6 shadow-[0_0_15px_rgba(194,65,12,0.2)]">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-athenas-dark/50 border border-orange-800/50 text-athenas-light text-xs font-medium uppercase tracking-wider mb-6 shadow-[0_0_15px_rgba(194,65,12,0.2)]">
               <Sparkles className="w-3.5 h-3.5 text-orange-500" />
               <span>Atendimento Exclusivo</span>
             </div>
             
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif text-orange-50 tracking-wide mb-4">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif text-[#FFF3EE] tracking-wide mb-4">
               {CTA_CONTENT.title}
             </h2>
             
@@ -68,7 +68,7 @@ export function TeamCTA() {
             <WhatsAppButton 
               buttonLocation="cta_ouro_ver_terapeutas" 
               label="Ver Disponibilidade" 
-              className="w-full md:w-auto px-10 py-5 text-lg !bg-orange-700 hover:!bg-orange-600 !shadow-[0_0_40px_-5px_rgba(194,65,12,0.5)] !text-orange-50 transition-all"
+              className="w-full md:w-auto px-10 py-5 text-lg !bg-athenas-base hover:!bg-orange-600 !shadow-[0_0_40px_-5px_rgba(194,65,12,0.5)] !text-[#FFF3EE] transition-all"
             />
           </div>
           

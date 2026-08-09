@@ -64,7 +64,7 @@ export function Navbar() {
             <WhatsAppButton
               buttonLocation="navbar_btn_agendar"
               label="Agendar Sessão"
-              className="py-2.5 px-6 text-sm !bg-orange-700 hover:!bg-orange-600 !text-orange-50"
+              className="py-2.5 px-6 text-sm !bg-athenas-base hover:!bg-orange-600 !text-[#FFF3EE]"
             />
           </div>
           
@@ -83,7 +83,7 @@ export function Navbar() {
             <button 
               onClick={() => setIsMobileMenuOpen(false)}
               aria-label="Fechar menu de navegação"
-              className="absolute top-8 right-6 p-2 text-orange-200/60 hover:text-orange-500 transition-colors"
+              className="absolute top-8 right-6 p-2 text-athenas-light/60 hover:text-orange-500 transition-colors"
             >
               <X className="w-10 h-10" />
             </button>
@@ -106,7 +106,7 @@ export function Navbar() {
               <WhatsAppButton
                 buttonLocation="mobile_menu_agendar"
                 label="Agendar Agora"
-                className="mt-8 px-10 py-4 !bg-orange-700 !text-orange-50 text-lg hover:!bg-orange-600 transition-all"
+                className="mt-8 px-10 py-4 !bg-athenas-base !text-[#FFF3EE] text-lg hover:!bg-orange-600 transition-all"
               />
             </div>
           </motion.div>

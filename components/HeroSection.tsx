@@ -67,7 +67,7 @@ export function HeroSection() {
               <span>{HERO_CONTENT.badge}</span>
             </motion.div>
 
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-light tracking-tight text-orange-50 mb-3 md:mb-6 font-serif drop-shadow-lg leading-tight md:leading-tight">
+            <h1 className="text-4xl md:text-6xl lg:text-7xl font-light tracking-tight text-[#FFF3EE] mb-3 md:mb-6 font-serif drop-shadow-lg leading-tight md:leading-tight">
               {HERO_CONTENT.title_light} <br className="hidden md:block" />
               <span className="italic font-semibold text-transparent bg-clip-text bg-gradient-to-r from-[#B94A30] to-[#6B1F1F] block mt-1 md:inline md:mt-0">
                 {HERO_CONTENT.title_bold}

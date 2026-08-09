@@ -75,7 +75,7 @@ export function Footer() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 w-full max-w-5xl mb-16 text-center md:text-left">
           <div className="flex flex-col items-center md:items-start space-y-3">
-             <h3 className="text-orange-50 text-xl font-serif mb-2 tracking-wide">Clínica Athenas</h3>
+             <h3 className="text-[#FFF3EE] text-xl font-serif mb-2 tracking-wide">Clínica Athenas</h3>
              <p className="text-sm text-orange-100/70 font-light leading-relaxed max-w-xs">
                Um refúgio urbano desenhado para a sua reconexão. 
                Ambiente climatizado, privacidade absoluta e protocolos exclusivos.
@@ -112,7 +112,7 @@ export function Footer() {
                       </span>
                     </div>
 
-                    <div className="flex items-center gap-2 text-orange-100/70 font-light text-sm group-hover:text-orange-50 transition-colors">
+                    <div className="flex items-center gap-2 text-orange-100/70 font-light text-sm group-hover:text-[#FFF3EE] transition-colors">
                       <span>
                         {currentDayInfo.label} • {currentDayInfo.open === "Fechado" ? "Fechado" : `das ${currentDayInfo.open} às ${currentDayInfo.close}`}
                       </span>
@@ -142,11 +142,11 @@ export function Footer() {
 
         <div className="flex flex-col items-center space-y-4 text-center w-full">
           {/* 3. OPACIDADE ELEVADA PARA 80% (APROVADO NO TESTE DE CONTRASTE) */}
-          <p className="text-[10px] md:text-xs text-orange-200/80 font-light tracking-wider uppercase">
+          <p className="text-[10px] md:text-xs text-athenas-light/80 font-light tracking-wider uppercase">
             © {new Date().getFullYear()} Clínica Athenas. Todos os direitos reservados.
           </p>
           
-          <p className="text-[10px] md:text-xs text-orange-200/80 tracking-[0.2em] font-light">
+          <p className="text-[10px] md:text-xs text-athenas-light/80 tracking-[0.2em] font-light">
             {/* ARIA-LABEL REMOVIDO PARA EVITAR MISMATCH */}
             <a 
               href="https://cstefani-desenvolvedor.vercel.app" 

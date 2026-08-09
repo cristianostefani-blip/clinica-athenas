@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+@theme {
+  /* Design System Athenas: Paleta Bordeaux & Terracota */
+  --color-athenas-light: #FAD4C0; /* Texto secundário e brilhos */
+  --color-athenas-accent: #B94A30; /* Terracota para ícones e detalhes */
+  --color-athenas-base: #6B1F1F; /* Bordeaux para botões e fundos médios */
+  --color-athenas-dark: #3A0F0F; /* Vinho Profundo para sombras e contrastes */
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;

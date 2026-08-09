@@ -72,9 +72,9 @@ export function Infrastructure() {
               <h2 className="text-orange-500 text-sm font-medium tracking-[0.2em] uppercase mb-4">
                 O Refúgio
               </h2>
-              <h3 className="text-4xl md:text-5xl lg:text-6xl font-serif text-orange-50 leading-tight mb-6">
+              <h3 className="text-4xl md:text-5xl lg:text-6xl font-serif text-[#FFF3EE] leading-tight mb-6">
                 Privacidade absoluta em <br className="hidden sm:block lg:hidden"/>
-                <span className="italic font-semibold text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-orange-700">cada detalhe.</span>
+                <span className="italic font-semibold text-transparent bg-clip-text bg-gradient-to-r from-athenas-accent to-athenas-base">cada detalhe.</span>
               </h3>
               
               <p className="text-orange-100/70 text-base md:text-lg font-light leading-relaxed mb-10">
@@ -85,18 +85,18 @@ export function Infrastructure() {
                 <div>
                   <div className="flex items-center gap-3 mb-2">
                     <ShieldCheck className="w-5 h-5 text-orange-500" />
-                    <h4 className="text-orange-50 font-medium text-sm tracking-wide">Sigilo Garantido</h4>
+                    <h4 className="text-[#FFF3EE] font-medium text-sm tracking-wide">Sigilo Garantido</h4>
                   </div>
-                  <p className="text-orange-200/50 text-sm font-light leading-relaxed">
+                  <p className="text-athenas-light/50 text-sm font-light leading-relaxed">
                     Atendimento discreto do início ao fim da sua jornada.
                   </p>
                 </div>
                 <div>
                   <div className="flex items-center gap-3 mb-2">
                     <Sparkles className="w-5 h-5 text-orange-500" />
-                    <h4 className="text-orange-50 font-medium text-sm tracking-wide">Alto Padrão</h4>
+                    <h4 className="text-[#FFF3EE] font-medium text-sm tracking-wide">Alto Padrão</h4>
                   </div>
-                  <p className="text-orange-200/50 text-sm font-light leading-relaxed">
+                  <p className="text-athenas-light/50 text-sm font-light leading-relaxed">
                     Salas climatizadas, toalhas premium e conforto absoluto.
                   </p>
                 </div>
@@ -112,7 +112,7 @@ export function Infrastructure() {
                 <button
                   onClick={() => scroll("left")}
                   aria-label="Ver foto anterior do ambiente" // 2. CORREÇÃO DE ACESSIBILIDADE 
-                  className="absolute left-3 top-1/2 -translate-y-1/2 z-20 text-orange-400 hover:text-orange-300 hover:scale-110 transition-all duration-300 drop-shadow-md outline-none"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 z-20 text-athenas-accent hover:text-orange-300 hover:scale-110 transition-all duration-300 drop-shadow-md outline-none"
                 >
                   <ChevronLeft className="w-10 h-10 stroke-[1.5]" />
                 </button>
@@ -122,7 +122,7 @@ export function Infrastructure() {
                 <button
                   onClick={() => scroll("right")}
                   aria-label="Ver próxima foto do ambiente" // 2. CORREÇÃO DE ACESSIBILIDADE
-                  className="absolute right-3 top-1/2 -translate-y-1/2 z-20 text-orange-400 hover:text-orange-300 hover:scale-110 transition-all duration-300 drop-shadow-md outline-none"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 z-20 text-athenas-accent hover:text-orange-300 hover:scale-110 transition-all duration-300 drop-shadow-md outline-none"
                 >
                   <ChevronRight className="w-10 h-10 stroke-[1.5]" />
                 </button>

@@ -8,7 +8,7 @@ import { Footer } from "@/components/Footer";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-stone-950 text-orange-50 selection:bg-amber-600/30 selection:text-white overflow-x-hidden">
+    <main className="min-h-screen bg-stone-950 text-[#FFF3EE] selection:bg-amber-600/30 selection:text-white overflow-x-hidden">
       <Navbar />
       <HeroSection />
       <Features />

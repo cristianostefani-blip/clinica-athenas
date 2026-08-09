@@ -40,7 +40,7 @@ export function Features() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6 }}
-            className="text-3xl md:text-4xl font-serif text-orange-50 tracking-wide mb-4"
+            className="text-3xl md:text-4xl font-serif text-[#FFF3EE] tracking-wide mb-4"
           >
             Nossos <span className="italic text-orange-600">Pilares</span>
           </motion.h2>
@@ -49,7 +49,7 @@ export function Features() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-orange-200/60 text-lg font-light"
+            className="text-athenas-light/60 text-lg font-light"
           >
             A fundação de um atendimento que transcende a massagem tradicional.
           </motion.p>
@@ -66,14 +66,14 @@ export function Features() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.5, delay: index * 0.15 }}
-                className="group relative p-8 rounded-[2rem] bg-[#1A0D0A]/60 backdrop-blur-sm border border-orange-900/30 hover:border-orange-700/50 transition-all duration-500 hover:shadow-[0_10px_40px_-15px_rgba(194,65,12,0.3)]"
+                className="group relative p-8 rounded-[2rem] bg-[#1A0D0A]/60 backdrop-blur-sm border border-orange-900/30 hover:border-athenas-base/50 transition-all duration-500 hover:shadow-[0_10px_40px_-15px_rgba(194,65,12,0.3)]"
               >
                 {/* Ícone com Glow Interno adaptado para Terracota */}
                 <div className="relative w-14 h-14 rounded-2xl bg-[#160B08] border border-orange-900/40 flex items-center justify-center mb-6 shadow-inner group-hover:border-orange-600/50 transition-colors duration-300">
                   <Icon className="w-6 h-6 text-orange-500" />
                 </div>
 
-                <h3 className="text-xl font-serif text-orange-50 mb-3">
+                <h3 className="text-xl font-serif text-[#FFF3EE] mb-3">
                   {feature.title}
                 </h3>
                 <p className="text-orange-100/70 font-light leading-relaxed">
