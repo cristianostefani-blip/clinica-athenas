@@ -29,7 +29,7 @@ export function TeamCTA() {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.7, ease: "easeOut" }}
-          className="relative p-8 md:p-14 rounded-[2.5rem] bg-gradient-to-br from-[#1A0D0A]/90 to-[#160B08]/90 backdrop-blur-xl border border-orange-900/40 shadow-[0_0_50px_-15px_rgba(194,65,12,0.3)] flex flex-col md:flex-row items-center justify-between gap-10 overflow-hidden group"
+          className="relative p-8 md:p-14 rounded-[2.5rem] bg-gradient-to-br from-[#1A0D0A]/90 to-[#160B08]/90 backdrop-blur-xl border border-athenas-dark/40-900/40 shadow-[0_0_50px_-15px_rgba(194,65,12,0.3)] flex flex-col md:flex-row items-center justify-between gap-10 overflow-hidden group"
         >
           {/* 1. LUZ PULSANTE: Brilho interno que ilumina o card */}
           <motion.div
@@ -49,8 +49,8 @@ export function TeamCTA() {
           <div className="absolute inset-0 bg-gradient-to-r from-transparent via-orange-500/5 to-transparent -translate-x-full animate-[shimmer_3s_infinite] pointer-events-none" />
 
           <div className="flex-1 text-center md:text-left relative z-10">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-athenas-dark/50 border border-orange-800/50 text-athenas-light text-xs font-medium uppercase tracking-wider mb-6 shadow-[0_0_15px_rgba(194,65,12,0.2)]">
-              <Sparkles className="w-3.5 h-3.5 text-orange-500" />
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-athenas-dark/50 border border-athenas-dark/40-800/50 text-athenas-light text-xs font-medium uppercase tracking-wider mb-6 shadow-[0_0_15px_rgba(194,65,12,0.2)]">
+              <Sparkles className="w-3.5 h-3.5 text-athenas-accent" />
               <span>Atendimento Exclusivo</span>
             </div>
             

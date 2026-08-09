@@ -73,7 +73,7 @@ export function ServicesBento() {
             viewport={{ once: true, margin: "-100px" }}
             className="text-3xl md:text-4xl font-serif text-[#FFF3EE] tracking-wide mb-4"
           >
-            Menu de <span className="italic text-orange-600">Experiências</span>
+            Menu de <span className="italic text-athenas-accent">Experiências</span>
           </motion.h2>
           <motion.p 
             initial={{ opacity: 0, y: 20 }}
@@ -99,7 +99,7 @@ export function ServicesBento() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                className={`group relative overflow-hidden rounded-[2rem] border border-orange-900/30 shadow-2xl flex flex-col justify-end min-h-[450px] ${
+                className={`group relative overflow-hidden rounded-[2rem] border border-athenas-dark/40-900/30 shadow-2xl flex flex-col justify-end min-h-[450px] ${
                   isFeatured ? "md:col-span-12 lg:col-span-12" : "md:col-span-6 lg:col-span-6"
                 }`}
               >
@@ -123,12 +123,12 @@ export function ServicesBento() {
                   
                   <div className="flex justify-between items-start mb-4">
                     <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-athenas-dark/50 border border-athenas-base/30 backdrop-blur-md">
-                      <Icon className="w-4 h-4 text-orange-500" />
+                      <Icon className="w-4 h-4 text-athenas-accent" />
                       <span className="text-xs font-medium text-athenas-light tracking-wider uppercase">
                         {item.duration}
                       </span>
                     </div>
-                    <span className="text-xl md:text-2xl font-serif text-orange-500 drop-shadow-md">
+                    <span className="text-xl md:text-2xl font-serif text-athenas-accent drop-shadow-md">
                       {item.price}
                     </span>
                   </div>

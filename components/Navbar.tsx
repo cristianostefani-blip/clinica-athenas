@@ -32,7 +32,7 @@ export function Navbar() {
         transition={{ duration: 0.6, ease: "easeOut" }}
         className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-500 border-b font-sans ${
           isScrolled 
-            ? "bg-[#160B08]/90 backdrop-blur-xl border-orange-900/20 py-4 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.8)]" 
+            ? "bg-[#160B08]/90 backdrop-blur-xl border-athenas-dark/40-900/20 py-4 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.8)]" 
             : "bg-transparent border-transparent py-6"
         }`}
       >
@@ -54,7 +54,7 @@ export function Navbar() {
             <button 
               onClick={() => setIsMobileMenuOpen(true)}
               aria-label="Abrir menu de navegação"
-              className="p-2 text-orange-100 hover:text-orange-500 transition-colors focus:outline-none"
+              className="p-2 text-orange-100 hover:text-athenas-accent transition-colors focus:outline-none"
             >
               <Menu className="w-8 h-8" />
             </button>
@@ -83,7 +83,7 @@ export function Navbar() {
             <button 
               onClick={() => setIsMobileMenuOpen(false)}
               aria-label="Fechar menu de navegação"
-              className="absolute top-8 right-6 p-2 text-athenas-light/60 hover:text-orange-500 transition-colors"
+              className="absolute top-8 right-6 p-2 text-athenas-light/60 hover:text-athenas-accent transition-colors"
             >
               <X className="w-10 h-10" />
             </button>
@@ -98,9 +98,9 @@ export function Navbar() {
               />
               
               <div className="flex flex-col items-center gap-6 text-xl font-light text-orange-100/80">
-                <a href="#sobre" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-orange-500 transition-colors">A Clínica</a>
-                <a href="#experiencias" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-orange-500 transition-colors">Experiências</a>
-                <a href="#especialistas" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-orange-500 transition-colors">Especialistas</a>
+                <a href="#sobre" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-athenas-accent transition-colors">A Clínica</a>
+                <a href="#experiencias" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-athenas-accent transition-colors">Experiências</a>
+                <a href="#especialistas" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-athenas-accent transition-colors">Especialistas</a>
               </div>
 
               <WhatsAppButton

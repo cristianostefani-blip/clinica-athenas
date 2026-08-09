@@ -59,7 +59,7 @@ export function Footer() {
   }, []);
 
   return (
-    <footer className="relative z-20 bg-[#160B08] border-t border-orange-900/20 pt-16 pb-8 px-6 font-sans shadow-[0_-10px_40px_rgba(0,0,0,0.5)]">
+    <footer className="relative z-20 bg-[#160B08] border-t border-athenas-dark/40-900/20 pt-16 pb-8 px-6 font-sans shadow-[0_-10px_40px_rgba(0,0,0,0.5)]">
       <div className="max-w-6xl mx-auto flex flex-col items-center relative z-30">
         
         <div className="mb-12 hover:scale-105 transition-all duration-300">
@@ -83,9 +83,9 @@ export function Footer() {
           </div>
 
           <div className="flex flex-col items-center md:items-start space-y-3">
-            <h4 className="text-orange-600 text-sm font-medium tracking-widest uppercase mb-1">Localização</h4>
+            <h4 className="text-athenas-accent text-sm font-medium tracking-widest uppercase mb-1">Localização</h4>
             <div className="flex items-start gap-3 text-orange-100/70 font-light text-sm">
-              <MapPin className="w-4 h-4 shrink-0 text-orange-500 mt-1" />
+              <MapPin className="w-4 h-4 shrink-0 text-athenas-accent mt-1" />
               <span className="leading-relaxed">
                 Rua Aurélia, 748 - Vila Romana (Lapa) <br/>
                 São Paulo - SP
@@ -94,7 +94,7 @@ export function Footer() {
           </div>
 
           <div className="flex flex-col items-center md:items-start space-y-3">
-            <h4 className="text-orange-600 text-sm font-medium tracking-widest uppercase mb-1">Expediente</h4>
+            <h4 className="text-athenas-accent text-sm font-medium tracking-widest uppercase mb-1">Expediente</h4>
             
             {mounted ? (
               <div className="flex flex-col items-center md:items-start w-full">
@@ -103,10 +103,10 @@ export function Footer() {
                   aria-expanded={showAllHours} // Atributo extra de acessibilidade
                   className="flex items-start gap-3 group outline-none"
                 >
-                  <Clock className="w-4 h-4 shrink-0 text-orange-500 mt-[2px]" />
+                  <Clock className="w-4 h-4 shrink-0 text-athenas-accent mt-[2px]" />
                   <div className="flex flex-col items-start text-left">
                     <div className="flex items-center gap-2 mb-1">
-                      <div className={`w-2 h-2 rounded-full ${isOpen ? "bg-emerald-500 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.8)]" : "bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.8)]"}`} />
+                      <div className={`w-2 h-2 rounded-full ${isOpen ? "bg-emerald-500 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.8)]" : "text-athenas-base shadow-[0_0_8px_rgba(239,68,68,0.8)]"}`} />
                       <span className={`text-xs font-medium uppercase tracking-wider ${isOpen ? "text-emerald-500" : "text-red-500"}`}>
                         {isOpen ? "Aberto Agora" : "Fechado Agora"}
                       </span>
@@ -116,15 +116,15 @@ export function Footer() {
                       <span>
                         {currentDayInfo.label} • {currentDayInfo.open === "Fechado" ? "Fechado" : `das ${currentDayInfo.open} às ${currentDayInfo.close}`}
                       </span>
-                      <ChevronDown className={`w-4 h-4 text-orange-600/60 transition-transform duration-300 ${showAllHours ? "rotate-180" : ""}`} />
+                      <ChevronDown className={`w-4 h-4 text-athenas-accent/60 transition-transform duration-300 ${showAllHours ? "rotate-180" : ""}`} />
                     </div>
                   </div>
                 </button>
 
                 <div className={`overflow-hidden transition-all duration-500 ease-in-out w-full ${showAllHours ? "max-h-[300px] mt-4 opacity-100" : "max-h-0 opacity-0"}`}>
-                  <div className="flex flex-col gap-2 p-4 bg-[#1A0D0A]/80 backdrop-blur-md rounded-xl border border-orange-900/30 text-xs text-orange-100/70 font-light w-full max-w-[280px]">
+                  <div className="flex flex-col gap-2 p-4 bg-[#1A0D0A]/80 backdrop-blur-md rounded-xl border border-athenas-dark/40-900/30 text-xs text-orange-100/70 font-light w-full max-w-[280px]">
                     {businessHours.map((schedule) => (
-                      <div key={schedule.day} className={`flex justify-between ${schedule.day === new Date().getDay() ? "text-orange-500 font-medium" : ""}`}>
+                      <div key={schedule.day} className={`flex justify-between ${schedule.day === new Date().getDay() ? "text-athenas-accent font-medium" : ""}`}>
                         <span>{schedule.label}</span>
                         <span>{schedule.open === "Fechado" ? "Fechado" : `${schedule.open} - ${schedule.close}`}</span>
                       </div>
@@ -152,7 +152,7 @@ export function Footer() {
               href="https://cstefani-desenvolvedor.vercel.app" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="hover:text-orange-500 transition-colors duration-300 group"
+              className="hover:text-athenas-accent transition-colors duration-300 group"
             >
               <span className="text-orange-100/90 font-medium group-hover:underline underline-offset-4">
                 C.Stefani

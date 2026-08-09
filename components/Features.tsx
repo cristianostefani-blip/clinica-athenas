@@ -42,7 +42,7 @@ export function Features() {
             transition={{ duration: 0.6 }}
             className="text-3xl md:text-4xl font-serif text-[#FFF3EE] tracking-wide mb-4"
           >
-            Nossos <span className="italic text-orange-600">Pilares</span>
+            Nossos <span className="italic text-athenas-accent">Pilares</span>
           </motion.h2>
           <motion.p 
             initial={{ opacity: 0, y: 20 }}
@@ -66,11 +66,11 @@ export function Features() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.5, delay: index * 0.15 }}
-                className="group relative p-8 rounded-[2rem] bg-[#1A0D0A]/60 backdrop-blur-sm border border-orange-900/30 hover:border-athenas-base/50 transition-all duration-500 hover:shadow-[0_10px_40px_-15px_rgba(194,65,12,0.3)]"
+                className="group relative p-8 rounded-[2rem] bg-[#1A0D0A]/60 backdrop-blur-sm border border-athenas-dark/40-900/30 hover:border-athenas-base/50 transition-all duration-500 hover:shadow-[0_10px_40px_-15px_rgba(194,65,12,0.3)]"
               >
                 {/* Ícone com Glow Interno adaptado para Terracota */}
-                <div className="relative w-14 h-14 rounded-2xl bg-[#160B08] border border-orange-900/40 flex items-center justify-center mb-6 shadow-inner group-hover:border-orange-600/50 transition-colors duration-300">
-                  <Icon className="w-6 h-6 text-orange-500" />
+                <div className="relative w-14 h-14 rounded-2xl bg-[#160B08] border border-athenas-dark/40-900/40 flex items-center justify-center mb-6 shadow-inner group-hover:border-athenas-dark/40-600/50 transition-colors duration-300">
+                  <Icon className="w-6 h-6 text-athenas-accent" />
                 </div>
 
                 <h3 className="text-xl font-serif text-[#FFF3EE] mb-3">

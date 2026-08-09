@@ -69,7 +69,7 @@ export function Infrastructure() {
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.6 }}
             >
-              <h2 className="text-orange-500 text-sm font-medium tracking-[0.2em] uppercase mb-4">
+              <h2 className="text-athenas-accent text-sm font-medium tracking-[0.2em] uppercase mb-4">
                 O Refúgio
               </h2>
               <h3 className="text-4xl md:text-5xl lg:text-6xl font-serif text-[#FFF3EE] leading-tight mb-6">
@@ -84,7 +84,7 @@ export function Infrastructure() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
                 <div>
                   <div className="flex items-center gap-3 mb-2">
-                    <ShieldCheck className="w-5 h-5 text-orange-500" />
+                    <ShieldCheck className="w-5 h-5 text-athenas-accent" />
                     <h4 className="text-[#FFF3EE] font-medium text-sm tracking-wide">Sigilo Garantido</h4>
                   </div>
                   <p className="text-athenas-light/50 text-sm font-light leading-relaxed">
@@ -93,7 +93,7 @@ export function Infrastructure() {
                 </div>
                 <div>
                   <div className="flex items-center gap-3 mb-2">
-                    <Sparkles className="w-5 h-5 text-orange-500" />
+                    <Sparkles className="w-5 h-5 text-athenas-accent" />
                     <h4 className="text-[#FFF3EE] font-medium text-sm tracking-wide">Alto Padrão</h4>
                   </div>
                   <p className="text-athenas-light/50 text-sm font-light leading-relaxed">
@@ -106,7 +106,7 @@ export function Infrastructure() {
 
           {/* COLUNA DIREITA (Slider) */}
           <div className="relative w-full mt-8 lg:mt-0 flex justify-center lg:justify-end">
-            <div className="relative w-full max-w-[400px] lg:max-w-[480px] group rounded-[2rem] shadow-[0_0_40px_rgba(0,0,0,0.5)] border border-orange-900/30 overflow-hidden bg-[#1A0D0A]">
+            <div className="relative w-full max-w-[400px] lg:max-w-[480px] group rounded-[2rem] shadow-[0_0_40px_rgba(0,0,0,0.5)] border border-athenas-dark/40-900/30 overflow-hidden bg-[#1A0D0A]">
               
               {canScrollLeft && (
                 <button
