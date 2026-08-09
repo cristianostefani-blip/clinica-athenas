@@ -21,15 +21,15 @@ interface WhatsAppButtonProps {
 // ==========================================
 // LÓGICA INTERNA: RASTREAMENTO SILENCIOSO
 // ==========================================
-function ButtonLogic({ buttonLocation, label = "Agendar WhatsApp", className }: WhatsAppButtonProps) {
+function ButtonLogic({ buttonLocation, label = "Agendar WhatsApp", className = "" }: WhatsAppButtonProps) {
   const searchParams = useSearchParams();
 
   const handleWhatsAppClick = () => {
     // 1. Extração silenciosa das UTMs (Se existirem na URL)
     const source = searchParams.get("utm_source") || "organico";
-    const campaign = searchParams.get("utm_campaign") || "none";
+    const campaign = searchParams.get("utm_campaign") || "direto";
 
-    // 2. Disparo do Evento para o GTM (Usando a tipagem nativa do pacote do Next)
+    // 2. Disparo do Evento para o GTM (Usando a tipagem nativa)
     if (typeof window !== "undefined") {
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({
@@ -50,9 +50,10 @@ function ButtonLogic({ buttonLocation, label = "Agendar WhatsApp", className }: 
   return (
     <button 
       onClick={handleWhatsAppClick} 
-      className={`inline-flex items-center justify-center gap-2 rounded-full font-medium tracking-wide transition-all duration-300 outline-none focus:ring-2 focus:ring-orange-500/50 ${className}`}
+      // UI Blindada: Design System Athenas como base nativa + Ring atualizado para Terracota
+      className={`inline-flex items-center justify-center gap-2 rounded-full font-medium tracking-wide transition-all duration-300 outline-none focus:ring-2 focus:ring-athenas-accent/50 bg-athenas-base text-[#FFF3EE] hover:bg-athenas-dark shadow-[0_0_20px_-5px_rgba(185,74,48,0.4)] ${className}`}
     >
-      <MessageCircle className="w-5 h-5" />
+      <MessageCircle className="w-5 h-5 shrink-0" />
       {label}
     </button>
   );
@@ -65,8 +66,9 @@ export function WhatsAppButton(props: WhatsAppButtonProps) {
   return (
     <Suspense 
       fallback={
-        <button className={`inline-flex items-center justify-center gap-2 rounded-full font-medium tracking-wide ${props.className}`}>
-          <MessageCircle className="w-5 h-5" />
+        // O Fallback também recebe a paleta oficial para evitar flashes brancos no carregamento
+        <button className={`inline-flex items-center justify-center gap-2 rounded-full font-medium tracking-wide bg-athenas-base text-[#FFF3EE] opacity-70 ${props.className || ""}`}>
+          <MessageCircle className="w-5 h-5 shrink-0" />
           {props.label || "Agendar WhatsApp"}
         </button>
       }
