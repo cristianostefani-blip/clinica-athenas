@@ -66,12 +66,12 @@ export function Features() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.5, delay: index * 0.15 }}
-                // Bordas corrigidas e sombra RGB recalibrada para Terracota
-                className="group relative p-8 rounded-[2rem] bg-[#1A0D0A]/60 backdrop-blur-sm border border-athenas-dark/40 hover:border-athenas-base/50 transition-all duration-500 hover:shadow-[0_10px_40px_-15px_rgba(185,74,48,0.3)]"
+                // Hover puxado para o Bordeaux (athenas-base) e sombra RGB 107,31,31
+                className="group relative p-8 rounded-[2rem] bg-[#1A0D0A]/60 backdrop-blur-sm border border-athenas-dark/40 hover:border-athenas-base/40 transition-all duration-500 hover:shadow-[0_10px_40px_-15px_rgba(107,31,31,0.5)]"
               >
-                {/* Ícone com Glow Interno adaptado */}
-                <div className="relative w-14 h-14 rounded-2xl bg-[#160B08] border border-athenas-dark/40 flex items-center justify-center mb-6 shadow-inner group-hover:border-athenas-accent/50 transition-colors duration-300">
-                  <Icon className="w-6 h-6 text-athenas-accent" />
+                {/* Glow Interno do ícone no hover ajustado para Bordeaux */}
+                <div className="relative w-14 h-14 rounded-2xl bg-[#160B08] border border-athenas-dark/40 flex items-center justify-center mb-6 shadow-inner group-hover:border-athenas-base/60 transition-colors duration-300">
+                  <Icon className="w-6 h-6 text-athenas-accent group-hover:text-[#FFF3EE] transition-colors" />
                 </div>
 
                 <h3 className="text-xl font-serif text-[#FFF3EE] mb-3">
