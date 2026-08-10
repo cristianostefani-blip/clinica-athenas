@@ -60,8 +60,8 @@ export function ServicesBento() {
   return (
     <section id="experiencias" className="relative w-full py-24 bg-[#160B08] font-sans">
       
-      {/* Glow de fundo em tom de cobre para dar profundidade */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-3xl h-96 bg-orange-900/10 blur-[150px] rounded-full pointer-events-none" />
+      {/* Glow de fundo sanitizado para a paleta Athenas */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-3xl h-96 bg-athenas-accent/10 blur-[150px] rounded-full pointer-events-none" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
         
@@ -99,7 +99,8 @@ export function ServicesBento() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                className={`group relative overflow-hidden rounded-[2rem] border border-athenas-dark/40-900/30 shadow-2xl flex flex-col justify-end min-h-[450px] ${
+                // Classe corrompida corrigida para border-athenas-dark/40
+                className={`group relative overflow-hidden rounded-[2rem] border border-athenas-dark/40 shadow-2xl flex flex-col justify-end min-h-[450px] ${
                   isFeatured ? "md:col-span-12 lg:col-span-12" : "md:col-span-6 lg:col-span-6"
                 }`}
               >
@@ -115,7 +116,7 @@ export function ServicesBento() {
                   className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out z-0"
                 />
 
-                {/* PROTEÇÃO DE TEXTO INTELIGENTE (Terracotta Gradient) */}
+                {/* PROTEÇÃO DE TEXTO INTELIGENTE */}
                 <div className="absolute inset-0 bg-gradient-to-t from-[#160B08] via-[#160B08]/80 to-transparent opacity-95 z-10" />
 
                 {/* CONTEÚDO DO CARD */}
@@ -137,14 +138,16 @@ export function ServicesBento() {
                     {item.title}
                   </h3>
                   
-                  <p className="text-orange-100/70 font-light leading-relaxed mb-6 drop-shadow-sm max-w-xl">
+                  {/* Tipografia sanitizada */}
+                  <p className="text-athenas-light/70 font-light leading-relaxed mb-6 drop-shadow-sm max-w-xl">
                     {item.description}
                   </p>
 
                   <WhatsAppButton 
                     buttonLocation={`servico_${item.id}`} 
                     label="Reservar Experiência"
-                    className="w-full sm:w-auto py-3.5 text-sm !bg-athenas-base hover:!bg-orange-600 !text-[#FFF3EE] !shadow-[0_0_20px_-5px_rgba(194,65,12,0.5)] transition-all"
+                    // CTA sanitizado: Hover atualizado e sombra RGB recalibrada para Terracota (185,74,48)
+                    className="w-full sm:w-auto py-3.5 text-sm !bg-athenas-base hover:!bg-athenas-dark !text-[#FFF3EE] !shadow-[0_0_20px_-5px_rgba(185,74,48,0.5)] transition-all"
                   />
                 </div>
               </motion.div>
