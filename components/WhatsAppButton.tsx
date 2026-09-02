@@ -8,12 +8,12 @@ import { MessageCircle } from "lucide-react";
 // A FÁBRICA: DADOS DE CONTATO (WHITE FLAG)
 // ==========================================
 const WHATSAPP_CONFIG = {
-  number: "5511913247472",
-  defaultMessage: "Olá! Gostaria de agendar uma experiência na Clínica Athenas.",
+  number: "5511945102719",
+  defaultMessage: "Olá! Gostaria de agendar um atendimento na Clínica Athenas.",
 };
 
 interface WhatsAppButtonProps {
-  buttonLocation: string; // Ex: 'hero_section', 'servico_athenas', 'footer'
+  buttonLocation: string;
   label?: string;
   className?: string;
 }
@@ -25,14 +25,14 @@ function ButtonLogic({ buttonLocation, label = "Agendar WhatsApp", className = "
   const searchParams = useSearchParams();
 
   const handleWhatsAppClick = () => {
-    // 1. Extração silenciosa das UTMs (Se existirem na URL)
     const source = searchParams.get("utm_source") || "organico";
     const campaign = searchParams.get("utm_campaign") || "direto";
 
-    // 2. Disparo do Evento para o GTM (Usando a tipagem nativa)
     if (typeof window !== "undefined") {
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({
+      // Bypass de tipagem para evitar conflitos com @next/third-parties no build da Vercel
+      const w = window as any;
+      w.dataLayer = w.dataLayer || [];
+      w.dataLayer.push({
         event: "whatsapp_click",
         button_location: buttonLocation,
         utm_source: source,
@@ -40,7 +40,6 @@ function ButtonLogic({ buttonLocation, label = "Agendar WhatsApp", className = "
       });
     }
 
-    // 3. Montagem limpa e humana da mensagem de destino
     const encodedMessage = encodeURIComponent(WHATSAPP_CONFIG.defaultMessage);
     const whatsappUrl = `https://wa.me/${WHATSAPP_CONFIG.number}?text=${encodedMessage}`;
 
@@ -50,7 +49,6 @@ function ButtonLogic({ buttonLocation, label = "Agendar WhatsApp", className = "
   return (
     <button 
       onClick={handleWhatsAppClick} 
-      // UI Blindada: Design System Athenas como base nativa + Ring atualizado para Terracota
       className={`inline-flex items-center justify-center gap-2 rounded-full font-medium tracking-wide transition-all duration-300 outline-none focus:ring-2 focus:ring-athenas-accent/50 bg-athenas-base text-[#FFF3EE] hover:bg-athenas-dark shadow-[0_0_20px_-5px_rgba(185,74,48,0.4)] ${className}`}
     >
       <MessageCircle className="w-5 h-5 shrink-0" />
@@ -66,7 +64,6 @@ export function WhatsAppButton(props: WhatsAppButtonProps) {
   return (
     <Suspense 
       fallback={
-        // O Fallback também recebe a paleta oficial para evitar flashes brancos no carregamento
         <button className={`inline-flex items-center justify-center gap-2 rounded-full font-medium tracking-wide bg-athenas-base text-[#FFF3EE] opacity-70 ${props.className || ""}`}>
           <MessageCircle className="w-5 h-5 shrink-0" />
           {props.label || "Agendar WhatsApp"}
