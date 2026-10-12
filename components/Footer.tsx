@@ -13,12 +13,12 @@ type Schedule = {
 
 const businessHours: Schedule[] = [
   { day: 0, label: "Domingo", open: "Fechado", close: "Fechado" },
-  { day: 1, label: "Segunda-feira", open: "10:00", close: "20:00" },
-  { day: 2, label: "Terça-feira", open: "10:00", close: "20:00" },
-  { day: 3, label: "Quarta-feira", open: "10:00", close: "20:00" },
-  { day: 4, label: "Quinta-feira", open: "10:00", close: "20:00" },
-  { day: 5, label: "Sexta-feira", open: "10:00", close: "20:00" },
-  { day: 6, label: "Sábado", open: "10:00", close: "18:00" },
+  { day: 1, label: "Segunda-feira", open: "10:00", close: "22:00" },
+  { day: 2, label: "Terça-feira", open: "10:00", close: "22:00" },
+  { day: 3, label: "Quarta-feira", open: "10:00", close: "22:00" },
+  { day: 4, label: "Quinta-feira", open: "10:00", close: "22:00" },
+  { day: 5, label: "Sexta-feira", open: "10:00", close: "22:00" },
+  { day: 6, label: "Sábado", open: "10:00", close: "22:00" },
 ];
 
 export function Footer() {
@@ -106,7 +106,7 @@ export function Footer() {
                   aria-expanded={showAllHours} 
                   className="flex items-start gap-3 group outline-none"
                 >
-                  <Clock className="w-4 h-4 shrink-0 text-athenas-accent mt-[2px]" />
+                  <Clock className="w-4 h-4 shrink-0 text-athenas-accent mt-0.5" />
                   <div className="flex flex-col items-start text-left">
                     <div className="flex items-center gap-2 mb-1">
                       {/* Lógica de Status Refinada: bg-athenas-base para Fechado, removendo o vermelho alarmante */}
@@ -126,9 +126,9 @@ export function Footer() {
                   </div>
                 </button>
 
-                <div className={`overflow-hidden transition-all duration-500 ease-in-out w-full ${showAllHours ? "max-h-[300px] mt-4 opacity-100" : "max-h-0 opacity-0"}`}>
+                <div className={`overflow-hidden transition-all duration-500 ease-in-out w-full ${showAllHours ? "max-h-75 mt-4 opacity-100" : "max-h-0 opacity-0"}`}>
                   {/* Borda do Modal corrigida e Tipografia sanitizada */}
-                  <div className="flex flex-col gap-2 p-4 bg-[#1A0D0A]/80 backdrop-blur-md rounded-xl border border-athenas-dark/40 text-xs text-athenas-light/70 font-light w-full max-w-[280px]">
+                  <div className="flex flex-col gap-2 p-4 bg-[#1A0D0A]/80 backdrop-blur-md rounded-xl border border-athenas-dark/40 text-xs text-athenas-light/70 font-light w-full max-w-70">
                     {businessHours.map((schedule) => (
                       <div key={schedule.day} className={`flex justify-between ${schedule.day === new Date().getDay() ? "text-athenas-accent font-medium" : ""}`}>
                         <span>{schedule.label}</span>
@@ -145,7 +145,7 @@ export function Footer() {
         </div>
 
         {/* Linha divisória sanitizada (via-athenas-dark/60) */}
-        <div className="w-full h-px bg-gradient-to-r from-transparent via-athenas-dark/60 to-transparent mb-8" />
+        <div className="w-full h-px bg-linear-to-r from-transparent via-athenas-dark/60 to-transparent mb-8" />
 
         <div className="flex flex-col items-center space-y-4 text-center w-full">
           <p className="text-[10px] md:text-xs text-athenas-light/80 font-light tracking-wider uppercase">
