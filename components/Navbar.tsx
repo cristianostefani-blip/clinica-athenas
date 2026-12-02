@@ -3,12 +3,21 @@
 import { useState, useEffect } from "react";
 import Image from "next/image"; 
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Globe } from "lucide-react";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { useLanguage } from "@/app/context/LanguageContext";
+import { Language } from "@/app/translations";
+
+const LANGUAGES: { code: Language; label: string }[] = [
+  { code: "pt", label: "PT" },
+  { code: "en", label: "EN" },
+  { code: "es", label: "ES" },
+];
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const { language, setLanguage, t } = useLanguage();
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 20);
@@ -24,13 +33,35 @@ export function Navbar() {
     }
   }, [isMobileMenuOpen]);
 
+  const LanguageSelector = () => (
+    <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#1A0D0A]/80 border border-athenas-dark/50 backdrop-blur-md">
+      <Globe className="w-3.5 h-3.5 text-athenas-accent mr-0.5" />
+      {LANGUAGES.map((lang, index) => (
+        <div key={lang.code} className="flex items-center">
+          <button
+            onClick={() => setLanguage(lang.code)}
+            className={`text-xs tracking-wider px-1 transition-colors cursor-pointer ${
+              language === lang.code
+                ? "text-[#FFF3EE] font-semibold"
+                : "text-athenas-light/50 hover:text-athenas-accent"
+            }`}
+          >
+            {lang.label}
+          </button>
+          {index < LANGUAGES.length - 1 && (
+            <span className="text-athenas-dark/80 text-[10px] select-none">|</span>
+          )}
+        </div>
+      ))}
+    </div>
+  );
+
   return (
     <>
       <motion.nav
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
-        // 1. LIMPEZA DA UI: Remoção total do border-b
         className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-500 font-sans ${
           isScrolled 
             ? "bg-[#160B08]/90 backdrop-blur-xl py-4 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.8)]" 
@@ -49,22 +80,22 @@ export function Navbar() {
             />
           </div>
 
-          <div className="flex md:hidden items-center z-50">
+          <div className="flex md:hidden items-center gap-3 z-50">
+            <LanguageSelector />
             <button 
               onClick={() => setIsMobileMenuOpen(true)}
-              aria-label="Abrir menu de navegação"
-              // Atualizado para a paleta Athenas
+              aria-label={t.navbar.openMenu}
               className="p-2 text-athenas-light hover:text-athenas-accent transition-colors focus:outline-none"
             >
               <Menu className="w-8 h-8" />
             </button>
           </div>
 
-          <div className="hidden md:block z-50">
+          <div className="hidden md:flex items-center gap-4 z-50">
+            <LanguageSelector />
             <WhatsAppButton
               buttonLocation="navbar_btn_agendar"
-              label="Agendar Sessão"
-              // Cores consolidadas (Base para Dark no Hover)
+              label={t.navbar.bookSession}
               className="py-2.5 px-6 text-sm !bg-athenas-base hover:!bg-athenas-dark !text-[#FFF3EE] transition-colors"
             />
           </div>
@@ -83,7 +114,7 @@ export function Navbar() {
           >
             <button 
               onClick={() => setIsMobileMenuOpen(false)}
-              aria-label="Fechar menu de navegação"
+              aria-label={t.navbar.closeMenu}
               className="absolute top-8 right-6 p-2 text-athenas-light/60 hover:text-athenas-accent transition-colors"
             >
               <X className="w-10 h-10" />
@@ -98,16 +129,15 @@ export function Navbar() {
                 className="h-20 w-auto drop-shadow-[0_0_20px_rgba(185,74,48,0.6)]" 
               />
               
-              {/* Links atualizados para athenas-light */}
               <div className="flex flex-col items-center gap-6 text-xl font-light text-athenas-light/80">
-                <a href="#sobre" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-athenas-accent transition-colors">A Clínica</a>
-                <a href="#experiencias" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-athenas-accent transition-colors">Experiências</a>
-                <a href="#especialistas" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-athenas-accent transition-colors">Especialistas</a>
+                <a href="#sobre" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-athenas-accent transition-colors">{t.navbar.clinic}</a>
+                <a href="#experiencias" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-athenas-accent transition-colors">{t.navbar.experiences}</a>
+                <a href="#especialistas" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-athenas-accent transition-colors">{t.navbar.specialists}</a>
               </div>
 
               <WhatsAppButton
                 buttonLocation="mobile_menu_agendar"
-                label="Agendar Agora"
+                label={t.navbar.bookNow}
                 className="mt-8 px-10 py-4 !bg-athenas-base !text-[#FFF3EE] text-lg hover:!bg-athenas-dark transition-all"
               />
             </div>
