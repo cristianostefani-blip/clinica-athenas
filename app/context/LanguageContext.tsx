@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useState } from "react";
+import React, { createContext, useContext, useEffect, useState } from "react";
 import { translations, Language } from "../translations";
 
 interface LanguageContextType {
@@ -13,6 +13,15 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [language, setLanguage] = useState<Language>("pt");
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const langParam = params.get("lang")?.toLowerCase();
+
+    if (langParam === "pt" || langParam === "en" || langParam === "es") {
+      setLanguage(langParam);
+    }
+  }, []);
 
   return (
     <LanguageContext.Provider
