@@ -12,7 +12,7 @@ type Schedule = {
 };
 
 const businessHours: Schedule[] = [
-  { day: 0, open: null, close: null },
+  { day: 0, open: "12:00", close: "20:00" },
   { day: 1, open: "10:00", close: "22:00" },
   { day: 2, open: "10:00", close: "22:00" },
   { day: 3, open: "10:00", close: "22:00" },
@@ -149,7 +149,7 @@ export function Footer() {
           
           <p className="text-[10px] md:text-xs text-athenas-light/80 tracking-[0.2em] font-light">
             <a 
-              href="https://cstefani-desenvolvedor.vercel.app" 
+              href="https://cstefani-dev.com" 
               target="_blank" 
               rel="noopener noreferrer"
               className="hover:text-athenas-accent transition-colors duration-300 group"
